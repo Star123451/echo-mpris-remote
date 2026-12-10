@@ -77,8 +77,6 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o dist/echo-mpris-bridge ./br
 ./gradlew :app:testReleaseUnitTest :app:assembleRelease :app:lintRelease
 ```
 
-Align and sign `app/build/outputs/apk/release/app-release-unsigned.apk` with `zipalign` and `apksigner` from Build Tools 36.0.0. Keep the same signing key for APK updates. Keep keys and passwords out of source control and downloadable assets. Bundled font licenses are under `app/src/main/assets/fonts/`.
-
 ## Diagnostics
 
 ```sh
