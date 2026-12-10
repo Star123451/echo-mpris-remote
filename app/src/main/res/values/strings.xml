@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Echo Music Remote</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#C3C9D2</item>
+        <item name="android:windowBackground">#0C0D10</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:navigationBarColor">#0C0D10</item>
+        <item name="android:statusBarColor">#0C0D10</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

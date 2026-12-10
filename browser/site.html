@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Music Remote</title>
+<style>
+  :root { color-scheme: dark; font: 13px system-ui, sans-serif; }
+  body { width: 250px; margin: 0; padding: 16px; background: #191623; color: #f8f4ff; }
+  strong { display: block; font-size: 15px; }
+  p { color: #d5cde2; line-height: 1.5; overflow-wrap: anywhere; }
+  button { border: 0; background: #c7bbf0; color: #181426; font: inherit; font-weight: 600;
+    padding: 10px 12px; border-radius: 8px; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+</style>
+<strong>Navidrome media controls</strong>
+<p id="status" role="status">Checking this tab…</p>
+<button id="site" type="button" disabled>Enable on this site</button>
+<script src="site.js"></script>
+</html>

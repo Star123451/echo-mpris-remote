@@ -1,0 +1,6 @@
+/dist/
+/.gradle/
+/.kotlin/
+/**/build/
+/local.properties
+/*.jks

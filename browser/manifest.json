@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Echo Music Remote — Navidrome",
+  "version": "1.0.1",
+  "description": "Publish the current Navidrome track, cover, and playback position to Linux media controls.",
+  "permissions": ["activeTab", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": { "default_popup": "site.html" }
+}

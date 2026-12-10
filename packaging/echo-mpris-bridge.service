@@ -1,0 +1,15 @@
+[Unit]
+Description=Echo Show music controller bridge
+After=dbus.socket
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/echo-mpris-bridge
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target
