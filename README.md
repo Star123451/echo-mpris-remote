@@ -4,6 +4,8 @@
 
 Echo Music Remote controls playback on a Linux desktop from an Android 11 or newer device. The landscape screen is designed for the first-generation Echo Show 5 at 960 × 480. The desktop bridge reads MPRIS on the user’s D-Bus session and sends track metadata, artwork, and playback events over the tailnet.
 
+**NOTE**: windows support isn't something I am planning, I HATE windows...
+
 ![Echo Music Remote on an Echo Show 5, switching themes and demo tracks](docs/echo-music-remote-demo.gif)
 
 ## 1. Download the beta and install Tailscale on both devices
@@ -12,10 +14,14 @@ In the GitHub **Releases** tab, open **v0.1** and expand **Assets**:
 
 - **Echo:** download `echo-mpris-remote-v0.1.apk`. The device must already be running Android 11 or newer and support ordinary APK installation. Stock Echo firmware support is not claimed.
 - **Main Linux computer:** download `echo-mpris-bridge-v0.1-linux-amd64.tar.gz` (x86-64). It contains the bridge, systemd user service, and `install-bridge.sh` helper.
-- **Optional:** grab `echo-mpris-navidrome-v0.1.zip` for Helium and `SHA256SUMS` for checking downloads with `sha256sum --check --ignore-missing SHA256SUMS`.
+- **Optional:** grab `echo-mpris-navidrome-v0.1.zip` for Chromium browsers and `SHA256SUMS` for checking downloads with `sha256sum --check --ignore-missing SHA256SUMS`.
 
 1. On your **main Linux computer**, follow the [official Linux install guide](https://tailscale.com/docs/install/linux). Run `sudo tailscale up` and open the sign-in URL if prompted. This should be the computer actually playing music.
 2. On the **Echo**, install [Tailscale for Android](https://tailscale.com/download/android) through its official download page. Follow the [Android install guide](https://tailscale.com/docs/install/android) if needed. Open it, sign into the **same tailnet** as your computer, and accept Android’s VPN prompt. Make sure both devices show as connected before continuing.
+
+**NOTE**: It was VERY painful for me to get tailscale logged in on my echo show as it auto-defaults to landscape mode in the tailscale app (which makes it impossible to press the button to login. All I did was find a random screen rotation app... good luck...)
+
+**NOTE 2**: Android loves to eat ram and that means tailscale likes to disconnect after a period of time, if it's stuck on reconnecting to tailscale just reopen the tailscale app and turn it back on :p
 
 ## 2. Install the helper on your main computer
 
@@ -48,13 +54,13 @@ Use the full HTTPS URL printed by Serve, including its port. If prompted, follow
 
 To revoke a token, run `~/.local/bin/echo-mpris-bridge rotate-token` and `systemctl --user restart echo-mpris-bridge.service`. Enter the new token under **Appearance → Connection** on each display.
 
-## Navidrome in Helium
+## Navidrome in Chromium-based browsers (yes i use navidrome, crazy huh)
 
-Some Navidrome tracks appear in Helium’s MPRIS session as a page title, site icon, and zero-length timeline. The included adapter publishes the actual track title, artist, album, cover, and timeline from the active web player. It resolves the cover in the signed-in tab so the Echo needs only its desktop pairing token.
+Some Navidrome tracks appear in Chromium’s MPRIS session as a page title, site icon, and zero-length timeline. The included adapter publishes the actual track title, artist, album, cover, and timeline from the active web player. It resolves the cover in the signed-in tab so the Echo needs only its desktop pairing token.
 
-1. In Helium, open `chrome://extensions/` and enable **Developer mode**.
+1. In Chromium, open `chrome://extensions/` and enable **Developer mode**.
 2. Choose **Load unpacked** and select this checkout’s `browser` directory.
-3. Open the Navidrome tab and select **Echo Music Remote — Navidrome** from Helium’s extensions menu. Click **Enable on this site** and grant the requested site access.
+3. Open the Navidrome tab and select **Echo Music Remote — Navidrome** from Chromium’s extensions menu. Click **Enable on this site** and grant the requested site access.
 4. Play a track. Check that the Echo receives its cover and that the elapsed time advances. After changing the extension files, reload the extension and the Navidrome tab.
 
 For other players, the bridge accepts MPRIS local files, HTTP(S) images, and inline image data. If a player on your private network supplies an artwork URL directly, add `-art-host HOSTNAME` to the bridge’s user service command to allow that specific origin. The bridge uses a neutral tile when the player supplies no usable image.
