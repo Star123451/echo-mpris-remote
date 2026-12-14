@@ -1,6 +1,6 @@
 # Echo Music Remote
 
-**v0.1 beta** · Experimental pre-release
+**v0.1 beta**: WARNING, EXPERIMENTAL
 
 Echo Music Remote controls playback on a Linux desktop from an Android 11 or newer device. The landscape screen is designed for the first-generation Echo Show 5 at 960 × 480. The desktop bridge reads MPRIS on the user’s D-Bus session and sends track metadata, artwork, and playback events over the tailnet.
 
